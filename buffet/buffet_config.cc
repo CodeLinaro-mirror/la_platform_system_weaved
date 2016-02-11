@@ -68,6 +68,7 @@ const char kModelId[] = "model_id";
 const char kWifiAutoSetupEnabled[] = "wifi_auto_setup_enabled";
 const char kEmbeddedCode[] = "embedded_code";
 const char kPairingModes[] = "pairing_modes";
+const char kAllowEndpointsOverride[] = "allow_endpoints_override";
 
 }  // namespace config_keys
 
@@ -152,6 +153,8 @@ bool BuffetConfig::LoadDefaults(const brillo::KeyValueStore& store,
                    &settings->local_discovery_enabled);
   store.GetBoolean(config_keys::kLocalPairingEnabled,
                    &settings->local_pairing_enabled);
+  store.GetBoolean(config_keys::kAllowEndpointsOverride,
+                   &settings->allow_endpoints_override);
   return true;
 }
 
