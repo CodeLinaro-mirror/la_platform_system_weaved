@@ -125,6 +125,9 @@ class ShillClient final : public weave::provider::Network,
   std::string connecting_service_error_;
   weave::DoneCallback connect_done_callback_;
 
+  bool is_24_supported_ = false;
+  bool is_50_supported_ = false;
+
   // State for tracking our online connectivity.
   std::map<dbus::ObjectPath, DeviceState> devices_;
   State connectivity_state_{State::kOffline};
