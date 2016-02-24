@@ -48,6 +48,7 @@ class BuffetConfig final : public weave::provider::ConfigStore {
   // An IO abstraction to enable testing without using real files.
   class FileIO {
    public:
+    virtual ~FileIO() = default;
     virtual bool ReadFile(const base::FilePath& path, std::string* content) = 0;
     virtual bool WriteFile(const base::FilePath& path,
                            const std::string& content) = 0;

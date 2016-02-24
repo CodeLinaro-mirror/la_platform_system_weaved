@@ -65,7 +65,7 @@ std::string GetIPAddress(const sockaddr* sa) {
 
 int ConnectSocket(const std::string& host, uint16_t port) {
   std::string service = std::to_string(port);
-  addrinfo hints = {0, AF_UNSPEC, SOCK_STREAM};
+  addrinfo hints = {0, AF_UNSPEC, SOCK_STREAM, 0, 0, nullptr, nullptr, nullptr};
   addrinfo* result = nullptr;
   if (getaddrinfo(host.c_str(), service.c_str(), &hints, &result)) {
     PLOG(WARNING) << "Failed to resolve host name: " << host;

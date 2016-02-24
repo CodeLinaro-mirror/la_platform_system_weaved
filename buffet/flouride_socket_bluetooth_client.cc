@@ -43,7 +43,7 @@ bool FlourideSocketBluetoothClient::OpenSocket() {
     return false;
   }
 
-  sockaddr_un addr{AF_UNIX};
+  sockaddr_un addr{AF_UNIX, {}};
   static_assert(sizeof(kFlourideSocketPath) <= sizeof(addr.sun_path),
                 "kFlourideSocketPath too long");
   strncpy(addr.sun_path, kFlourideSocketPath, sizeof(addr.sun_path));
