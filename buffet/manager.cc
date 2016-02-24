@@ -93,61 +93,6 @@ void LoadTraitDefinitions(const BuffetConfig::Options& options,
   }
 }
 
-void LoadCommandDefinitions(const BuffetConfig::Options& options,
-                            weave::Device* device) {
-  auto load_packages = [device](const base::FilePath& root,
-                                const base::FilePath::StringType& pattern) {
-    base::FilePath dir{root.Append("commands")};
-    LOG(INFO) << "Looking for command schemas in " << dir.value();
-    base::FileEnumerator enumerator(dir, false, base::FileEnumerator::FILES,
-                                    pattern);
-    for (base::FilePath path = enumerator.Next(); !path.empty();
-         path = enumerator.Next()) {
-      LOG(INFO) << "Loading command schema from " << path.value();
-      std::string json;
-      CHECK(LoadFile(path, &json, nullptr));
-      device->AddCommandDefinitionsFromJson(json);
-    }
-  };
-  load_packages(options.definitions, FILE_PATH_LITERAL("*.json"));
-  if (!options.test_definitions.empty())
-    load_packages(options.test_definitions, FILE_PATH_LITERAL("*test.json"));
-}
-
-void LoadStateDefinitions(const BuffetConfig::Options& options,
-                          weave::Device* device) {
-  // Load component-specific device state definitions.
-  base::FilePath dir{options.definitions.Append("states")};
-  LOG(INFO) << "Looking for state definitions in " << dir.value();
-  base::FileEnumerator enumerator(dir, false, base::FileEnumerator::FILES,
-                                  FILE_PATH_LITERAL("*.schema.json"));
-  std::vector<std::string> result;
-  for (base::FilePath path = enumerator.Next(); !path.empty();
-       path = enumerator.Next()) {
-    LOG(INFO) << "Loading state definition from " << path.value();
-    std::string json;
-    CHECK(LoadFile(path, &json, nullptr));
-    device->AddStateDefinitionsFromJson(json);
-  }
-}
-
-void LoadStateDefaults(const BuffetConfig::Options& options,
-                       weave::Device* device) {
-  // Load component-specific device state defaults.
-  base::FilePath dir{options.definitions.Append("states")};
-  LOG(INFO) << "Looking for state defaults in " << dir.value();
-  base::FileEnumerator enumerator(dir, false, base::FileEnumerator::FILES,
-                                  FILE_PATH_LITERAL("*.defaults.json"));
-  std::vector<std::string> result;
-  for (base::FilePath path = enumerator.Next(); !path.empty();
-       path = enumerator.Next()) {
-    LOG(INFO) << "Loading state defaults from " << path.value();
-    std::string json;
-    CHECK(LoadFile(path, &json, nullptr));
-    CHECK(device->SetStatePropertiesFromJson(json, nullptr));
-  }
-}
-
 // Updates the manager's state property if the new value is different from
 // the current value. In this case also adds the appropriate notification ID
 // to the array to record the state change for clients.
@@ -239,9 +184,6 @@ void Manager::CreateDevice() {
                                   shill_client_.get(), bluetooth_client_.get());
 
   LoadTraitDefinitions(options_.config_options, device_.get());
-  LoadCommandDefinitions(options_.config_options, device_.get());
-  LoadStateDefinitions(options_.config_options, device_.get());
-  LoadStateDefaults(options_.config_options, device_.get());
 
   device_->AddSettingsChangedCallback(
       base::Bind(&Manager::OnConfigChanged, weak_ptr_factory_.GetWeakPtr()));
