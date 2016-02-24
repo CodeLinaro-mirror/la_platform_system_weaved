@@ -61,7 +61,7 @@ class Daemon final : public DBusServiceDaemon {
     manager_->Start(sequencer);
   }
 
-  void OnShutdown(int* return_code) override { manager_->Stop(); }
+  void OnShutdown(int* /*return_code*/) override { manager_->Stop(); }
 
  private:
   Manager::Options options_;
