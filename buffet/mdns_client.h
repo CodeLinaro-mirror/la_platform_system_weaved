@@ -35,9 +35,10 @@ class MdnsClient : public weave::provider::DnsServiceDiscovery {
   ~MdnsClient() override = default;
 
   // weave::provider::DnsServiceDiscovery implementation.
-  void PublishService(const std::string& service_type, uint16_t port,
-                      const std::vector<std::string>& txt) override {}
-  void StopPublishing(const std::string& service_type) override {}
+  void PublishService(const std::string& /*service_type*/,
+                      uint16_t /*port*/,
+                      const std::vector<std::string>& /*txt*/) override {}
+  void StopPublishing(const std::string& /*service_type*/) override {}
 
   static std::unique_ptr<MdnsClient> CreateInstance();
 

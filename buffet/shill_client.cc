@@ -233,7 +233,7 @@ bool ShillClient::IsMonitoredDevice(DeviceProxy* device) {
   return ContainsKey(device_whitelist_, it->second.TryGet<string>());
 }
 
-void ShillClient::OnShillServiceOwnerChange(const string& old_owner,
+void ShillClient::OnShillServiceOwnerChange(const string& /*old_owner*/,
                                             const string& new_owner) {
   VLOG(1) << "Shill service owner name changed to '" << new_owner << "'";
   if (new_owner.empty()) {
@@ -245,9 +245,10 @@ void ShillClient::OnShillServiceOwnerChange(const string& old_owner,
   }
 }
 
-void ShillClient::OnManagerPropertyChangeRegistration(const string& interface,
-                                                      const string& signal_name,
-                                                      bool success) {
+void ShillClient::OnManagerPropertyChangeRegistration(
+    const string& /*interface*/,
+    const string& /*signal_name*/,
+    bool success) {
   VLOG(3) << "Registered ManagerPropertyChange handler.";
   CHECK(success) << "privetd requires Manager signals.";
   VariantDictionary properties;
@@ -310,8 +311,8 @@ void ShillClient::OnManagerPropertyChange(const string& property_name,
 
 void ShillClient::OnDevicePropertyChangeRegistration(
     const ObjectPath& device_path,
-    const string& interface,
-    const string& signal_name,
+    const string& /*interface*/,
+    const string& /*signal_name*/,
     bool success) {
   VLOG(3) << "Registered DevicePropertyChange handler.";
   auto it = devices_.find(device_path);
@@ -416,10 +417,11 @@ void ShillClient::OnDevicePropertyChange(const ObjectPath& device_path,
   }
 }
 
-void ShillClient::OnServicePropertyChangeRegistration(const ObjectPath& path,
-                                                      const string& interface,
-                                                      const string& signal_name,
-                                                      bool success) {
+void ShillClient::OnServicePropertyChangeRegistration(
+    const ObjectPath& path,
+    const string& /*interface*/,
+    const string& /*signal_name*/,
+    bool success) {
   VLOG(3) << "OnServicePropertyChangeRegistration(" << path.value() << ");";
   ServiceProxy* service{nullptr};
   if (connecting_service_ && connecting_service_->GetObjectPath() == path) {

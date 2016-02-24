@@ -55,7 +55,7 @@ class ResponseImpl : public HttpClient::Response {
 };
 
 void OnSuccessCallback(const HttpClient::SendRequestCallback& callback,
-                       int id,
+                       int /*id*/,
                        std::unique_ptr<brillo::http::Response> response) {
   callback.Run(std::unique_ptr<HttpClient::Response>{new ResponseImpl{
                    std::move(response)}},
@@ -63,7 +63,7 @@ void OnSuccessCallback(const HttpClient::SendRequestCallback& callback,
 }
 
 void OnErrorCallback(const HttpClient::SendRequestCallback& callback,
-                     int id,
+                     int /*id*/,
                      const brillo::Error* brillo_error) {
   weave::ErrorPtr error;
   ConvertError(*brillo_error, &error);

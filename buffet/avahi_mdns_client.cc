@@ -36,7 +36,7 @@ std::unique_ptr<MdnsClient> MdnsClient::CreateInstance() {
 
 namespace {
 
-void HandleGroupStateChanged(AvahiEntryGroup* g,
+void HandleGroupStateChanged(AVAHI_GCC_UNUSED AvahiEntryGroup* g,
                              AvahiEntryGroupState state,
                              AVAHI_GCC_UNUSED void* userdata) {
   if (state == AVAHI_ENTRY_GROUP_COLLISION ||
@@ -125,7 +125,7 @@ void AvahiMdnsClient::PublishService(const std::string& service_type,
   }
 }
 
-void AvahiMdnsClient::StopPublishing(const std::string& service_type) {
+void AvahiMdnsClient::StopPublishing(const std::string& /*service_type*/) {
   CHECK(group_);
   avahi_entry_group_reset(group_.get());
   prev_service_type_.clear();
@@ -133,7 +133,7 @@ void AvahiMdnsClient::StopPublishing(const std::string& service_type) {
   txt_records_.clear();
 }
 
-void AvahiMdnsClient::OnAvahiClientStateUpdate(AvahiClient* s,
+void AvahiMdnsClient::OnAvahiClientStateUpdate(AvahiClient* /*s*/,
                                                AvahiClientState state,
                                                void* userdata) {
   // Avahi service has been re-initialized (probably due to host name conflict),

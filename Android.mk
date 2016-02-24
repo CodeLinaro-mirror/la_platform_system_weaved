@@ -18,15 +18,9 @@ LOCAL_PATH := $(call my-dir)
 # ========================================================
 
 buffetCommonCppExtension := .cc
-buffetCommonCFlags := -DBUFFET_USE_WIFI_BOOTSTRAPPING -Wall -Werror \
-	-Wno-char-subscripts -Wno-missing-field-initializers \
-	-Wno-unused-function -Wno-unused-parameter \
+buffetCommonCFlags := -DBUFFET_USE_WIFI_BOOTSTRAPPING -Wall -Wextra -Werror
 
-buffetCommonCppFlags := \
-	-Wno-deprecated-register \
-	-Wno-sign-compare \
-	-Wno-sign-promo \
-	-Wno-non-virtual-dtor \
+buffetCommonCppFlags :=
 
 buffetCommonCIncludes := \
 	$(LOCAL_PATH)/.. \
