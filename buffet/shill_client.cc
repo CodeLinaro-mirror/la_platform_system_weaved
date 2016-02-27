@@ -18,6 +18,7 @@
 
 #include <base/message_loop/message_loop.h>
 #include <base/stl_util.h>
+#include <base/strings/string_number_conversions.h>
 #include <brillo/any.h>
 #include <brillo/errors/error.h>
 #include <brillo/variant_dictionary.h>
@@ -213,6 +214,27 @@ void ShillClient::StartAccessPoint(const std::string& ssid) {
 void ShillClient::StopAccessPoint() {
   LOG(INFO) << "Stopping Soft AP";
   ap_manager_client_->Stop();
+}
+
+std::string ShillClient::GetConnectedSsid() const {
+  for (const auto& kv : devices_) {
+    VariantDictionary properties;
+    if (!kv.second.selected_service->GetProperties(&properties, nullptr))
+      continue;
+
+    auto property_it = properties.find(shill::kWifiHexSsid);
+    if (property_it == properties.end()) continue;
+
+    string ssid_hex = property_it->second.TryGet<string>();
+    if (ssid_hex.empty()) continue;
+
+    std::vector<uint8_t> data;
+    if (!base::HexStringToBytes(ssid_hex, &data) || data.empty()) continue;
+
+    return std::string(data.begin(), data.end());
+  }
+
+  return "";
 }
 
 void ShillClient::AddConnectionChangedCallback(
