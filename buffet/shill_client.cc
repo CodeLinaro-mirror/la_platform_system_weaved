@@ -347,8 +347,6 @@ void ShillClient::OnDevicePropertyChange(const ObjectPath& device_path,
                                          const string& property_name,
                                          const Any& property_value) {
   if (property_name == shill::kWifiSupportedFrequenciesProperty) {
-    is_24_supported_ = false;
-    is_50_supported_ = false;
     for (uint16_t val : property_value.TryGet<std::vector<uint16_t>>()) {
       if (2400 <= val && val <= 2500)
         is_24_supported_ = true;
