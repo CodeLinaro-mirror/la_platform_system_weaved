@@ -58,6 +58,7 @@ class ShillClient final : public weave::provider::Network,
   void StopAccessPoint() override;
   bool IsWifi24Supported() const override { return is_24_supported_; }
   bool IsWifi50Supported() const override { return is_50_supported_; }
+  std::string GetConnectedSsid() const;
 
  private:
   struct DeviceState {
