@@ -84,7 +84,7 @@ class BinderCommandProxyTest : public ::testing::Test {
   BinderCommandProxy* GetCommandProxy() const { return proxy_.get(); }
 
   weave::Command::State GetCommandState() const {
-    weave::Command::State state;
+    weave::Command::State state = weave::Command::State::kAborted;
     android::String16 state_string;
     EXPECT_TRUE(GetCommandProxy()->getState(&state_string).isOk());
     EXPECT_TRUE(StringToEnum(ToString(state_string), &state));
@@ -92,7 +92,7 @@ class BinderCommandProxyTest : public ::testing::Test {
   }
 
   weave::Command::Origin GetCommandOrigin() const {
-    weave::Command::Origin origin;
+    weave::Command::Origin origin = weave::Command::Origin::kCloud;
     android::String16 origin_string;
     EXPECT_TRUE(GetCommandProxy()->getOrigin(&origin_string).isOk());
     EXPECT_TRUE(StringToEnum(ToString(origin_string), &origin));
