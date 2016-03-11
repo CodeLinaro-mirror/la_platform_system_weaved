@@ -22,7 +22,8 @@
 #include <libwebserv/response.h>
 #include <libwebserv/server.h>
 
-#include "buffet/dbus_constants.h"
+#include <base/bind.h>
+
 #include "buffet/socket_stream.h"
 
 namespace buffet {
@@ -89,13 +90,11 @@ class RequestImpl : public HttpServer::Request {
 }  // namespace
 
 WebServClient::WebServClient(
-    const scoped_refptr<dbus::Bus>& bus,
-    brillo::dbus_utils::AsyncEventSequencer* sequencer,
+    brillo::MessageLoop* message_loop,
     const base::Closure& server_available_callback)
     : server_available_callback_{server_available_callback} {
-  web_server_ = libwebserv::Server::ConnectToServerViaDBus(
-      bus, buffet::dbus_constants::kServiceName,
-      sequencer->GetHandler("Server::Connect failed.", true),
+  web_server_ = libwebserv::Server::ConnectToServerViaBinder(
+      message_loop,
       base::Bind(&base::DoNothing),
       base::Bind(&base::DoNothing));
   web_server_->OnProtocolHandlerConnected(

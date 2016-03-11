@@ -20,17 +20,8 @@
 #include <vector>
 
 #include <base/memory/weak_ptr.h>
+#include <brillo/message_loops/message_loop.h>
 #include <weave/provider/http_server.h>
-
-namespace dbus {
-class Bus;
-}
-
-namespace brillo {
-namespace dbus_utils {
-class AsyncEventSequencer;
-}
-}
 
 namespace libwebserv {
 class ProtocolHandler;
@@ -44,8 +35,7 @@ namespace buffet {
 // Wrapper around libwebserv that implements HttpServer interface.
 class WebServClient : public weave::provider::HttpServer {
  public:
-  WebServClient(const scoped_refptr<dbus::Bus>& bus,
-                brillo::dbus_utils::AsyncEventSequencer* sequencer,
+  WebServClient(brillo::MessageLoop* message_loop,
                 const base::Closure& server_available_callback);
   ~WebServClient() override;
 

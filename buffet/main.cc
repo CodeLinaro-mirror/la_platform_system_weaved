@@ -28,37 +28,37 @@
 #include <brillo/syslog_logging.h>
 
 #include "buffet/buffet_config.h"
-#include "buffet/dbus_constants.h"
 #include "buffet/manager.h"
 #include "common/binder_constants.h"
 
 using brillo::dbus_utils::AsyncEventSequencer;
-using brillo::DBusServiceDaemon;
-using buffet::dbus_constants::kServiceName;
-using buffet::dbus_constants::kRootServicePath;
+using brillo::DBusDaemon;
 
 namespace buffet {
 
-class Daemon final : public DBusServiceDaemon {
+class Daemon final : public DBusDaemon {
  public:
   explicit Daemon(const Manager::Options& options)
-      : DBusServiceDaemon(kServiceName, kRootServicePath), options_{options} {}
+      : options_{options} {}
 
  protected:
   int OnInit() override {
+    int err = brillo::DBusDaemon::OnInit();
+    if (err != EX_OK) {
+      return err;
+    }
+
     android::BinderWrapper::Create();
     if (!binder_watcher_.Init())
       return EX_OSERR;
 
-    return brillo::DBusServiceDaemon::OnInit();
-  }
-
-  void RegisterDBusObjectsAsync(AsyncEventSequencer* sequencer) override {
     manager_ = new Manager{options_, bus_};
     android::BinderWrapper::Get()->RegisterService(
         weaved::binder::kWeaveServiceName,
         android::IInterface::asBinder(manager_));
-    manager_->Start(sequencer);
+    manager_->Start();
+
+    return EX_OK;
   }
 
   void OnShutdown(int* /*return_code*/) override { manager_->Stop(); }

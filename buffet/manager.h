@@ -58,11 +58,11 @@ class Manager final : public android::weave::BnWeaveServiceManager {
   Manager(const Options& options, const scoped_refptr<dbus::Bus>& bus);
   ~Manager() override;
 
-  void Start(brillo::dbus_utils::AsyncEventSequencer* sequencer);
+  void Start();
   void Stop();
 
  private:
-  void RestartWeave(brillo::dbus_utils::AsyncEventSequencer* sequencer);
+  void RestartWeave();
   void CreateDevice();
 
   // Binder methods for IWeaveServiceManager:
