@@ -103,7 +103,6 @@ LOCAL_SRC_FILES := \
 	buffet/binder_command_proxy.cc \
 	buffet/binder_weave_service.cc \
 	buffet/buffet_config.cc \
-	buffet/dbus_constants.cc \
 	buffet/flouride_socket_bluetooth_client.cc \
 	buffet/http_transport_client.cc \
 	buffet/manager.cc \
