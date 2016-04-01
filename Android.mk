@@ -176,7 +176,9 @@ include $(BUILD_SHARED_LIBRARY)
 # ========================================================
 include $(CLEAR_VARS)
 LOCAL_MODULE := weaved_test
+ifdef BRILLO
 LOCAL_MODULE_TAGS := eng
+endif
 LOCAL_CPP_EXTENSION := $(buffetCommonCppExtension)
 LOCAL_CFLAGS := $(buffetCommonCFlags)
 LOCAL_CPPFLAGS := $(buffetCommonCppFlags)
