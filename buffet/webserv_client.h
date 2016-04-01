@@ -15,6 +15,7 @@
 #ifndef BUFFET_WEBSERV_CLIENT_H_
 #define BUFFET_WEBSERV_CLIENT_H_
 
+#include <map>
 #include <memory>
 #include <string>
 #include <vector>
@@ -44,6 +45,8 @@ class WebServClient : public weave::provider::HttpServer {
                              const RequestHandlerCallback& callback) override;
   void AddHttpsRequestHandler(const std::string& path,
                               const RequestHandlerCallback& callback) override;
+  void RemoveHttpRequestHandler(const std::string& path) override;
+  void RemoveHttpsRequestHandler(const std::string& path) override;
 
   uint16_t GetHttpPort() const override;
   uint16_t GetHttpsPort() const override;
@@ -64,6 +67,8 @@ class WebServClient : public weave::provider::HttpServer {
   uint16_t http_port_{0};
   uint16_t https_port_{0};
   std::vector<uint8_t> certificate_;
+  std::map<std::string, int> http_handlers_;
+  std::map<std::string, int> https_handlers_;
 
   std::unique_ptr<libwebserv::Server> web_server_;
   base::Closure server_available_callback_;

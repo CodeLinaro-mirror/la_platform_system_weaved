@@ -110,17 +110,39 @@ WebServClient::~WebServClient() {}
 void WebServClient::AddHttpRequestHandler(
     const std::string& path,
     const RequestHandlerCallback& callback) {
-  web_server_->GetDefaultHttpHandler()->AddHandlerCallback(
+  int handler_id = web_server_->GetDefaultHttpHandler()->AddHandlerCallback(
       path, "", base::Bind(&WebServClient::OnRequest,
                            weak_ptr_factory_.GetWeakPtr(), callback));
+  http_handlers_.emplace(path, handler_id);
 }
 
 void WebServClient::AddHttpsRequestHandler(
     const std::string& path,
     const RequestHandlerCallback& callback) {
-  web_server_->GetDefaultHttpsHandler()->AddHandlerCallback(
+  int handler_id = web_server_->GetDefaultHttpsHandler()->AddHandlerCallback(
       path, "", base::Bind(&WebServClient::OnRequest,
                            weak_ptr_factory_.GetWeakPtr(), callback));
+  https_handlers_.emplace(path, handler_id);
+}
+
+void WebServClient::RemoveHttpRequestHandler(const std::string& path) {
+  auto it = http_handlers_.find(path);
+  if (it == http_handlers_.end()) {
+    LOG(WARNING) << "No HTTP handler registered for " << path;
+    return;
+  }
+  web_server_->GetDefaultHttpHandler()->RemoveHandler(it->second);
+  http_handlers_.erase(it);
+}
+
+void WebServClient::RemoveHttpsRequestHandler(const std::string& path) {
+  auto it = https_handlers_.find(path);
+  if (it == https_handlers_.end()) {
+    LOG(WARNING) << "No HTTPS handler registered for " << path;
+    return;
+  }
+  web_server_->GetDefaultHttpsHandler()->RemoveHandler(it->second);
+  https_handlers_.erase(it);
 }
 
 uint16_t WebServClient::GetHttpPort() const {
