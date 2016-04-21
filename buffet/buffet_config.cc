@@ -60,8 +60,7 @@ const char kName[] = "name";
 const char kDescription[] = "description";
 const char kLocation[] = "location";
 const char kLocalAnonymousAccessRole[] = "local_anonymous_access_role";
-const char kLocalDiscoveryEnabled[] = "local_discovery_enabled";
-const char kLocalPairingEnabled[] = "local_pairing_enabled";
+const char kLocalAccessEnabled[] = "local_access_enabled";
 const char kOemName[] = "oem_name";
 const char kModelName[] = "model_name";
 const char kModelId[] = "model_id";
@@ -149,10 +148,8 @@ bool BuffetConfig::LoadDefaults(const brillo::KeyValueStore& store,
     if (!StringToEnum(role_str, &settings->local_anonymous_access_role))
       return false;
   }
-  store.GetBoolean(config_keys::kLocalDiscoveryEnabled,
-                   &settings->local_discovery_enabled);
-  store.GetBoolean(config_keys::kLocalPairingEnabled,
-                   &settings->local_pairing_enabled);
+  store.GetBoolean(config_keys::kLocalAccessEnabled,
+                   &settings->local_access_enabled);
   store.GetBoolean(config_keys::kAllowEndpointsOverride,
                    &settings->allow_endpoints_override);
   return true;
