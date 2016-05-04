@@ -25,7 +25,6 @@ buffetCommonCppFlags :=
 buffetCommonCIncludes := \
 	$(LOCAL_PATH)/.. \
 	external/cros/system_api \
-	external/gtest/include \
 
 buffetSharedLibraries := \
 	libapmanager-client \
@@ -153,7 +152,6 @@ LOCAL_MODULE := libweaved
 LOCAL_CPP_EXTENSION := $(buffetCommonCppExtension)
 LOCAL_CFLAGS := $(buffetCommonCFlags)
 LOCAL_CPPFLAGS := $(buffetCommonCppFlags)
-LOCAL_C_INCLUDES := external/gtest/include
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)
 LOCAL_SHARED_LIBRARIES := \
 	libbinder \
@@ -184,7 +182,6 @@ LOCAL_CFLAGS := $(buffetCommonCFlags)
 LOCAL_CPPFLAGS := $(buffetCommonCppFlags)
 LOCAL_C_INCLUDES := \
 	$(buffetCommonCIncludes) \
-	external/gmock/include \
 
 LOCAL_SHARED_LIBRARIES := \
 	$(buffetSharedLibraries) \
@@ -192,7 +189,6 @@ LOCAL_SHARED_LIBRARIES := \
 LOCAL_STATIC_LIBRARIES := \
 	libbrillo-test-helpers \
 	libchrome_test_helpers \
-	libgtest \
 	libgmock \
 	libweave-test \
 	weave-daemon-common \
