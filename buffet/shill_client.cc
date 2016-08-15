@@ -185,7 +185,8 @@ void ShillClient::Connect(const string& ssid,
 }
 
 void ShillClient::ConnectToServiceError(
-    std::shared_ptr<org::chromium::flimflam::ServiceProxy> connecting_service) {
+    const std::shared_ptr<org::chromium::flimflam::ServiceProxy>&
+        connecting_service) {
   if (connecting_service != connecting_service_ ||
       connect_done_callback_.is_null()) {
     return;

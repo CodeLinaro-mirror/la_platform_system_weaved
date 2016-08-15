@@ -108,7 +108,7 @@ class LIBWEAVED_EXPORT Command final {
                             brillo::ErrorPtr* error);
   // AbortWithCustomError overload for specifying the error information as
   // binder::Status.
-  bool AbortWithCustomError(android::binder::Status status,
+  bool AbortWithCustomError(const android::binder::Status& status,
                             brillo::ErrorPtr* error);
 
   // Cancels command execution.
@@ -133,7 +133,7 @@ class LIBWEAVED_EXPORT Command final {
   bool SetCustomError(const brillo::Error* command_error,
                       brillo::ErrorPtr* error);
   // SetError overload for specifying the error information as binder::Status.
-  bool SetCustomError(android::binder::Status status,
+  bool SetCustomError(const android::binder::Status& status,
                       brillo::ErrorPtr* error);
 
  protected:

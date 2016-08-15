@@ -28,7 +28,8 @@ android::binder::Status ToStatus(bool success, weave::ErrorPtr* error) {
       1, android::String8{error->get()->GetMessage().c_str()});
 }
 
-bool StatusToError(android::binder::Status status, brillo::ErrorPtr* error) {
+bool StatusToError(const android::binder::Status& status,
+                   brillo::ErrorPtr* error) {
   if (status.isOk())
     return true;
   brillo::Error::AddTo(error, FROM_HERE, "binder",

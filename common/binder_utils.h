@@ -41,7 +41,8 @@ android::binder::Status ToStatus(bool success, weave::ErrorPtr* error);
 // Converts a binder status code to a Brillo error object. Returns true if the
 // status was isOk(), otherwise returns false and provides error information
 // in the |error| object.
-bool StatusToError(android::binder::Status status, brillo::ErrorPtr* error);
+bool StatusToError(const android::binder::Status& status,
+                   brillo::ErrorPtr* error);
 
 // Converts binder's UTF16 string into a regular UTF8-encoded standard string.
 inline std::string ToString(const android::String16& value) {

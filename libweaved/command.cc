@@ -154,7 +154,7 @@ bool Command::AbortWithCustomError(const brillo::Error* command_error,
   return Abort(error_code, command_error->GetMessage(), error);
 }
 
-bool Command::AbortWithCustomError(android::binder::Status status,
+bool Command::AbortWithCustomError(const android::binder::Status& status,
                                    brillo::ErrorPtr* error) {
   std::string error_code = BinderExceptionString(status.exceptionCode());
   return Abort(error_code, status.exceptionMessage().string(), error);
@@ -182,7 +182,7 @@ bool Command::SetCustomError(const brillo::Error* command_error,
   return SetError(error_code, command_error->GetMessage(), error);
 }
 
-bool Command::SetCustomError(android::binder::Status status,
+bool Command::SetCustomError(const android::binder::Status& status,
                              brillo::ErrorPtr* error) {
   std::string error_code = BinderExceptionString(status.exceptionCode());
   return SetError(error_code, status.exceptionMessage().string(), error);

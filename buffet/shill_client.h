@@ -107,7 +107,7 @@ class ShillClient final : public weave::provider::Network,
   void CleanupConnectingService();
 
   void ConnectToServiceError(
-      std::shared_ptr<org::chromium::flimflam::ServiceProxy>
+      const std::shared_ptr<org::chromium::flimflam::ServiceProxy>&
           connecting_service);
 
   const scoped_refptr<dbus::Bus> bus_;
