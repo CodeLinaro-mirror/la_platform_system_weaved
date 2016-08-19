@@ -147,6 +147,6 @@ class LIBWEAVED_EXPORT Command final {
   DISALLOW_COPY_AND_ASSIGN(Command);
 };
 
-}  // namespace weave
+}  // namespace weaved
 
 #endif  // LIBWEAVED_COMMAND_H_
