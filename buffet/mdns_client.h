@@ -42,7 +42,7 @@ class MdnsClient : public weave::provider::DnsServiceDiscovery {
 
   static std::unique_ptr<MdnsClient> CreateInstance();
 
- protected:
+ private:
   DISALLOW_COPY_AND_ASSIGN(MdnsClient);
 };
 
