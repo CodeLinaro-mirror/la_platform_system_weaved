@@ -32,7 +32,7 @@ namespace buffet {
  */
 class FlourideSocketBluetoothClient : public BluetoothClient {
  public:
-  explicit FlourideSocketBluetoothClient();
+  FlourideSocketBluetoothClient();
   ~FlourideSocketBluetoothClient() override;
 
  private:
