@@ -188,4 +188,4 @@ bool Command::SetCustomError(android::binder::Status status,
   return SetError(error_code, status.exceptionMessage().string(), error);
 }
 
-}  // namespace weave
+}  // namespace weaved
